@@ -1,1 +1,20 @@
 
+#include <stdio.h>
+int fact(int);
+void main()
+{
+    int n;
+    printf("\n Enter a number:");
+    scanf("%d",&n);
+    printf("\n Factorial of the given number:%d",fact(n));
+}
+int fact(int u)
+{
+    int A=1;
+    if(u==0)
+    return 1;
+    else
+    A=u*fact(u-1);
+    return A;
+    
+}  
