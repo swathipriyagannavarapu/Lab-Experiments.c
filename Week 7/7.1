@@ -1,1 +1,27 @@
+#include <stdio.h>
 
+int f(int n)
+{
+    int i,a=1;
+
+    for(i=1;i<=n;i++)
+        a=a*i;
+
+    return a;
+}
+
+void main()
+{
+    int n,r,a;
+
+    printf("Enter n and r");
+    scanf("%d%d",&n,&r);
+
+    if(n<0 || r<0 || r>n)
+        printf("Invalid input");
+    else
+    {
+        a=f(n)/(f(r)*f(n-r));
+        printf("NCR = %d",a);
+    }
+}
