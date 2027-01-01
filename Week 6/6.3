@@ -1,1 +1,23 @@
+ 
+#include <stdio.h>
 
+void main()
+{
+    int a=0,i,r,x,b;
+    printf("\n Enter any number");
+    scanf("%d",&x);
+    b=x;
+    for(i=0;b>0;i++)
+    {
+        r=b%10;
+        a=a*10+r;
+        b=b/10;
+    }
+    if(a==x)
+    printf("\n given is a palindrome");
+    else
+    printf("\n Given number is not a palindrome");
+    
+}
+  
+  
