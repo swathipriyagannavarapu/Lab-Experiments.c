@@ -1,1 +1,25 @@
+#include <stdio.h>
 
+int f(int n);
+
+void main()
+{
+    int n,a;
+
+    printf("Enter a number");
+    scanf("%d",&n);
+
+    a=f(n);
+
+    printf("Factorial = %d",a);
+}
+
+int f(int n)
+{
+    int i,a=1;
+
+    for(i=1;i<=n;i++)
+        a=a*i;
+
+    return a;
+}
