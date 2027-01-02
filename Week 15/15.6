@@ -1,1 +1,41 @@
+#include <stdio.h>
 
+void main()
+{
+    FILE *f;
+    int n,c;
+    long l;
+
+    f=fopen("data.txt","r");
+
+    if(f==NULL)
+    {
+        printf("File not found");
+        return;
+    }
+
+    printf("Enter number of characters");
+    scanf("%d",&n);
+
+    if(n<0)
+    {
+        printf("Invalid number");
+        fclose(f);
+        return;
+    }
+
+    fseek(f,0,SEEK_END);
+    l=ftell(f);
+
+    if(n>l)
+        n=l;
+
+    fseek(f,-n,SEEK_END);
+
+    printf("Last %d characters:\n",n);
+
+    while((c=fgetc(f))!=EOF)
+        printf("%c",c);
+
+    fclose(f);
+}
