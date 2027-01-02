@@ -1,0 +1,43 @@
+#include <stdio.h>
+#include <ctype.h>
+
+void main()
+{
+    FILE *f;
+    int c,l=0,w=0,ch=0,in=0,last=0;
+
+    f=fopen("data.txt","r");
+
+    if(f==NULL)
+    {
+        printf("File not found");
+        return;
+    }
+
+    while((c=fgetc(f))!=EOF)
+    {
+        ch++;
+
+        if(c=='\n')
+            l++;
+
+        if(isspace(c))
+            in=0;
+        else if(in==0)
+        {
+            w++;
+            in=1;
+        }
+
+        last=c;
+    }
+
+    if(ch>0 && last!='\n')
+        l++;
+
+    printf("Lines = %d",l);
+    printf("\nWords = %d",w);
+    printf("\nCharacters = %d",ch);
+
+    fclose(f);
+}
