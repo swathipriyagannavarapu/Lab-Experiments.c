@@ -1,1 +1,24 @@
+#include <stdio.h>
 
+void main()
+{
+    FILE *f;
+    char a[100];
+
+    f=fopen("data.txt","w");
+
+    printf("Enter text");
+    scanf(" %[^\n]",a);
+
+    fprintf(f,"%s",a);
+    fclose(f);
+
+    f=fopen("data.txt","r");
+
+    printf("\nFile contents:\n");
+
+    while(fgets(a,100,f)!=NULL)
+        printf("%s",a);
+
+    fclose(f);
+}
