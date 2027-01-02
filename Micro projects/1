@@ -1,1 +1,63 @@
+#include <stdio.h>
+#include <time.h>
 
+void main()
+{
+    int d,m,y,cd,cm,cy;
+    int a,b,c;
+    int mo[]={31,28,31,30,31,30,31,31,30,31,30,31};
+    time_t t=time(NULL);
+    struct tm *p=localtime(&t);
+
+    cd=p->tm_mday;
+    cm=p->tm_mon+1;
+    cy=p->tm_year+1900;
+
+    printf("Enter date of birth (dd mm yyyy)");
+    scanf("%d%d%d",&d,&m,&y);
+
+    if(m<1 || m>12 || y<1)
+    {
+        printf("Invalid date");
+        return;
+    }
+
+    if((y%4==0 && y%100!=0) || y%400==0)
+        mo[1]=29;
+
+    if(d<1 || d>mo[m-1])
+    {
+        printf("Invalid date");
+        return;
+    }
+
+    if(y>cy || (y==cy && m>cm) ||
+       (y==cy && m==cm && d>cd))
+    {
+        printf("Date of birth cannot be in future");
+        return;
+    }
+
+    mo[1]=((cy%4==0 && cy%100!=0) || cy%400==0)?29:28;
+
+    a=cy-y;
+    b=cm-m;
+    c=cd-d;
+
+    if(c<0)
+    {
+        b--;
+        c=c+mo[(cm+10)%12];
+    }
+
+    if(b<0)
+    {
+        a--;
+        b=b+12;
+    }
+
+    printf("Age: %d years %d months %d days",a,b,c);
+
+    if(m==cm && d==cd)
+        printf("\nHappy Birthday!");
+}
