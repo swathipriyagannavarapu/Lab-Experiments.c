@@ -1,0 +1,31 @@
+#include <stdio.h>
+
+struct book
+{
+    int id;
+    char t[50],a[50];
+    float p;
+};
+
+void main()
+{
+    struct book b;
+
+    printf("Enter Book ID");
+    scanf("%d",&b.id);
+
+    printf("Enter Title");
+    scanf(" %[^\n]",b.t);
+
+    printf("Enter Author");
+    scanf(" %[^\n]",b.a);
+
+    printf("Enter Price");
+    scanf("%f",&b.p);
+
+    printf("\nBook Details:");
+    printf("\nBook ID = %d",b.id);
+    printf("\nTitle = %s",b.t);
+    printf("\nAuthor = %s",b.a);
+    printf("\nPrice = %.2f",b.p);
+}
