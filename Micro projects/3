@@ -1,0 +1,108 @@
+#include <stdio.h>
+
+char a[3][3];
+
+void init()
+{
+    int i,j;
+    char c='1';
+
+    for(i=0;i<3;i++)
+        for(j=0;j<3;j++)
+            a[i][j]=c++;
+}
+
+void display()
+{
+    int i,j;
+
+    printf("\n");
+
+    for(i=0;i<3;i++)
+    {
+        for(j=0;j<3;j++)
+            printf(" %c ",a[i][j]);
+
+        printf("\n");
+
+        if(i<2)
+            printf("---+---+---\n");
+    }
+}
+
+int win(char c)
+{
+    int i;
+
+    for(i=0;i<3;i++)
+    {
+        if(a[i][0]==c && a[i][1]==c && a[i][2]==c)
+            return 1;
+
+        if(a[0][i]==c && a[1][i]==c && a[2][i]==c)
+            return 1;
+    }
+
+    if(a[0][0]==c && a[1][1]==c && a[2][2]==c)
+        return 1;
+
+    if(a[0][2]==c && a[1][1]==c && a[2][0]==c)
+        return 1;
+
+    return 0;
+}
+
+int move(int p,char c)
+{
+    int r,k;
+
+    if(p<1 || p>9)
+        return 0;
+
+    r=(p-1)/3;
+    k=(p-1)%3;
+
+    if(a[r][k]=='X' || a[r][k]=='O')
+        return 0;
+
+    a[r][k]=c;
+
+    return 1;
+}
+
+void main()
+{
+    int p,i;
+    char c;
+
+    init();
+
+    for(i=0;i<9;i++)
+    {
+        display();
+
+        c=(i%2==0)?'X':'O';
+
+        printf("Player %d (%c), enter position (1-9): ",
+               i%2+1,c);
+
+        scanf("%d",&p);
+
+        if(!move(p,c))
+        {
+            printf("Invalid move. Try again.\n");
+            i--;
+            continue;
+        }
+
+        if(win(c))
+        {
+            display();
+            printf("Player %d wins!",i%2+1);
+            return;
+        }
+    }
+
+    display();
+    printf("Game is a draw");
+}
