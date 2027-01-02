@@ -1,0 +1,35 @@
+#include <stdio.h>
+
+void main(int c,char *v[])
+{
+    FILE *f,*g,*h;
+    int ch;
+
+    if(c!=4)
+    {
+        printf("Enter three file names");
+        return;
+    }
+
+    f=fopen(v[1],"r");
+    g=fopen(v[2],"r");
+    h=fopen(v[3],"w");
+
+    if(f==NULL || g==NULL || h==NULL)
+    {
+        printf("File opening error");
+        return;
+    }
+
+    while((ch=fgetc(f))!=EOF)
+        fputc(ch,h);
+
+    while((ch=fgetc(g))!=EOF)
+        fputc(ch,h);
+
+    printf("Files merged successfully");
+
+    fclose(f);
+    fclose(g);
+    fclose(h);
+}
