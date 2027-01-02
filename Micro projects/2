@@ -1,0 +1,157 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+struct student
+{
+    int r;
+    char n[30];
+    float m;
+};
+
+void add()
+{
+    FILE *f;
+    struct student s;
+
+    f=fopen("students.dat","ab");
+
+    if(f==NULL)
+    {
+        printf("File error");
+        return;
+    }
+
+    printf("Enter roll number");
+    scanf("%d",&s.r);
+
+    printf("Enter name");
+    scanf(" %[^\n]",s.n);
+
+    printf("Enter marks");
+    scanf("%f",&s.m);
+
+    fwrite(&s,sizeof(s),1,f);
+
+    fclose(f);
+    printf("Record added");
+}
+
+void display()
+{
+    FILE *f;
+    struct student s;
+
+    f=fopen("students.dat","rb");
+
+    if(f==NULL)
+    {
+        printf("No records found");
+        return;
+    }
+
+    while(fread(&s,sizeof(s),1,f)==1)
+    {
+        printf("\nRoll = %d",s.r);
+        printf("\nName = %s",s.n);
+        printf("\nMarks = %.2f\n",s.m);
+    }
+
+    fclose(f);
+}
+
+void search()
+{
+    FILE *f;
+    struct student s;
+    int r,c=0;
+
+    f=fopen("students.dat","rb");
+
+    if(f==NULL)
+        return;
+
+    printf("Enter roll number");
+    scanf("%d",&r);
+
+    while(fread(&s,sizeof(s),1,f)==1)
+    {
+        if(s.r==r)
+        {
+            printf("\nRoll = %d",s.r);
+            printf("\nName = %s",s.n);
+            printf("\nMarks = %.2f",s.m);
+            c=1;
+            break;
+        }
+    }
+
+    if(c==0)
+        printf("Record not found");
+
+    fclose(f);
+}
+
+void update()
+{
+    FILE *f;
+    struct student s;
+    int r,c=0;
+
+    f=fopen("students.dat","rb+");
+
+    if(f==NULL)
+        return;
+
+    printf("Enter roll number to update");
+    scanf("%d",&r);
+
+    while(fread(&s,sizeof(s),1,f)==1)
+    {
+        if(s.r==r)
+        {
+            printf("Enter new name");
+            scanf(" %[^\n]",s.n);
+
+            printf("Enter new marks");
+            scanf("%f",&s.m);
+
+            fseek(f,-(long)sizeof(s),SEEK_CUR);
+            fwrite(&s,sizeof(s),1,f);
+
+            c=1;
+            break;
+        }
+    }
+
+    if(c==1)
+        printf("Record updated");
+    else
+        printf("Record not found");
+
+    fclose(f);
+}
+
+int main()
+{
+    int ch;
+
+    do
+    {
+        printf("\n1.Add 2.Display 3.Search 4.Update 5.Exit");
+        printf("\nEnter choice");
+        scanf("%d",&ch);
+
+        switch(ch)
+        {
+            case 1: add(); break;
+            case 2: display(); break;
+            case 3: search(); break;
+            case 4: update(); break;
+            case 5: printf("Exit"); break;
+            default: printf("Invalid choice");
+        }
+
+    }while(ch!=5);
+
+    return 0;
+}
