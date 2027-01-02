@@ -1,1 +1,19 @@
+#include <stdio.h>
+#define PI 3.14
+#define P(l,b) (2*((l)+(b)))
 
+void main()
+{
+    float r,l,b,a;
+
+    printf("Enter radius");
+    scanf("%f",&r);
+
+    a=PI*r*r;
+    printf("Area of circle = %.2f",a);
+
+    printf("\nEnter length and breadth");
+    scanf("%f%f",&l,&b);
+
+    printf("Perimeter of rectangle = %.2f",P(l,b));
+}
