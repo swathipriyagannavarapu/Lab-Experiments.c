@@ -1,0 +1,29 @@
+#include <stdio.h>
+
+struct student
+{
+    int r;
+    char n[30];
+    float m;
+};
+
+void main()
+{
+    struct student a,b;
+
+    printf("Enter roll number");
+    scanf("%d",&a.r);
+
+    printf("Enter name");
+    scanf("%s",a.n);
+
+    printf("Enter marks");
+    scanf("%f",&a.m);
+
+    b=a;
+
+    printf("\nCopied details:");
+    printf("\nRoll number = %d",b.r);
+    printf("\nName = %s",b.n);
+    printf("\nMarks = %.2f",b.m);
+}
