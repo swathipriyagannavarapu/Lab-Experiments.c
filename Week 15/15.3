@@ -1,0 +1,24 @@
+#include <stdio.h>
+
+void main()
+{
+    FILE *f,*g;
+    char c;
+
+    f=fopen("data.txt","r");
+    g=fopen("copy.txt","w");
+
+    if(f==NULL || g==NULL)
+    {
+        printf("File opening error");
+        return;
+    }
+
+    while((c=fgetc(f))!=EOF)
+        fputc(c,g);
+
+    printf("File copied successfully");
+
+    fclose(f);
+    fclose(g);
+}
