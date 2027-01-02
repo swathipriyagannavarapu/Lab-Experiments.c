@@ -1,0 +1,21 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+void main()
+{
+    int *p;
+
+    p=(int*)malloc(sizeof(int));
+
+    *p=10;
+
+    printf("Value = %d",*p);
+
+    free(p);
+
+    printf("\nMemory is freed");
+
+    p=NULL;
+
+    printf("\nPointer is set to NULL");
+}
