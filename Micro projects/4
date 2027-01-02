@@ -1,0 +1,153 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+struct contact
+{
+    char n[30];
+    char p[15];
+};
+
+struct contact *a=NULL;
+int c=0;
+
+int find(char n[])
+{
+    int i;
+
+    for(i=0;i<c;i++)
+    {
+        if(strcmp(a[i].n,n)==0)
+            return i;
+    }
+
+    return -1;
+}
+
+void add()
+{
+    struct contact *t;
+    char n[30];
+
+    printf("Enter name");
+    scanf(" %[^\n]",n);
+
+    if(find(n)!=-1)
+    {
+        printf("Contact already exists");
+        return;
+    }
+
+    t=(struct contact*)realloc(a,(c+1)*sizeof(struct contact));
+
+    if(t==NULL)
+    {
+        printf("Memory allocation failed");
+        return;
+    }
+
+    a=t;
+
+    strcpy(a[c].n,n);
+
+    printf("Enter phone number");
+    scanf("%14s",a[c].p);
+
+    c++;
+
+    printf("Contact added");
+}
+
+void search()
+{
+    char n[30];
+    int i;
+
+    printf("Enter name to search");
+    scanf(" %[^\n]",n);
+
+    i=find(n);
+
+    if(i==-1)
+        printf("Contact not found");
+    else
+        printf("%s : %s",a[i].n,a[i].p);
+}
+
+void del()
+{
+    char n[30];
+    int i,j;
+
+    printf("Enter name to delete");
+    scanf(" %[^\n]",n);
+
+    i=find(n);
+
+    if(i==-1)
+    {
+        printf("Contact not found");
+        return;
+    }
+
+    for(j=i;j<c-1;j++)
+        a[j]=a[j+1];
+
+    c--;
+
+    if(c==0)
+    {
+        free(a);
+        a=NULL;
+    }
+    else
+    {
+        struct contact *t;
+
+        t=(struct contact*)realloc(a,c*sizeof(struct contact));
+
+        if(t!=NULL)
+            a=t;
+    }
+
+    printf("Contact deleted");
+}
+
+void display()
+{
+    int i;
+
+    if(c==0)
+    {
+        printf("Contact book is empty");
+        return;
+    }
+
+    for(i=0;i<c;i++)
+        printf("\n%s : %s",a[i].n,a[i].p);
+}
+
+void main()
+{
+    int ch;
+
+    do
+    {
+        printf("\n1.Add 2.Search 3.Delete 4.Display 5.Exit");
+        printf("\nEnter choice");
+        scanf("%d",&ch);
+
+        switch(ch)
+        {
+            case 1: add(); break;
+            case 2: search(); break;
+            case 3: del(); break;
+            case 4: display(); break;
+            case 5: printf("Exit"); break;
+            default: printf("Invalid choice");
+        }
+
+    }while(ch!=5);
+
+    free(a);
+}
