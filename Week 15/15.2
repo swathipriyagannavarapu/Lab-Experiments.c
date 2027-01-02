@@ -1,0 +1,23 @@
+#include <stdio.h>
+
+void main()
+{
+    FILE *f;
+    int a,b;
+
+    printf("Enter a number");
+    scanf("%d",&a);
+
+    f=fopen("data.dat","wb");
+
+    fwrite(&a,sizeof(int),1,f);
+    fclose(f);
+
+    f=fopen("data.dat","rb");
+
+    fread(&b,sizeof(int),1,f);
+
+    printf("Read value = %d",b);
+
+    fclose(f);
+}
