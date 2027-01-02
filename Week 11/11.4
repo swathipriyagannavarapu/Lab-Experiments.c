@@ -1,1 +1,31 @@
+#include <stdio.h>
 
+void main()
+{
+    char a[100],*p;
+    int l=0,u=0,d=0,o=0;
+
+    printf("Enter a string");
+    scanf(" %[^\n]",a);
+
+    p=a;
+
+    while(*p!='\0')
+    {
+        if(*p>='a' && *p<='z')
+            l++;
+        else if(*p>='A' && *p<='Z')
+            u++;
+        else if(*p>='0' && *p<='9')
+            d++;
+        else
+            o++;
+
+        p++;
+    }
+
+    printf("Lowercase = %d",l);
+    printf("\nUppercase = %d",u);
+    printf("\nDigits = %d",d);
+    printf("\nOther characters = %d",o);
+}
